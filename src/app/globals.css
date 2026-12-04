@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #f5f1e6;
+  --bg-header: rgba(250, 248, 242, 0.88);
+  --bg-card: #ffffff;
+  --bg-subcard: #faf8f2;
+  --bg-butter: #f7f0d4;
+  --bg-input: #ffffff;
+  --bg-code: #16332b;
+  --text-code: #e6f2ee;
+  --text-primary: #1c2420;
+  --text-secondary: #55615b;
+  --text-muted: #76827c;
+  --border-card: #e4ded0;
+  --border-input: #d8d0c0;
+  --accent-primary: #16332b;
+  --accent-primary-text: #faf8f2;
+  --accent-teal: #1c7c63;
+  --accent-ochre: #b87e14;
+  --accent-danger: #c2412d;
+  --accent-pill-bg: #eef5f2;
+  --accent-warn-bg: #fdf6e3;
+  --accent-danger-bg: #fdf1ee;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #0b1411;
+  --bg-header: rgba(11, 20, 17, 0.88);
+  --bg-card: #111e1a;
+  --bg-subcard: #0d1814;
+  --bg-butter: #1f1b10;
+  --bg-input: #0a120f;
+  --bg-code: #070d0b;
+  --text-code: #a7f3d0;
+  --text-primary: #f2efe7;
+  --text-secondary: #9fb0a9;
+  --text-muted: #6f827a;
+  --border-card: #223830;
+  --border-input: #2b453c;
+  --accent-primary: #34d399;
+  --accent-primary-text: #061812;
+  --accent-teal: #34d399;
+  --accent-ochre: #fbbf24;
+  --accent-danger: #fb7185;
+  --accent-pill-bg: #132c23;
+  --accent-warn-bg: #261f0d;
+  --accent-danger-bg: #2c1218;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  accent-color: var(--accent-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  box-shadow: 0 1px 3px rgba(20, 47, 40, 0.05);
+}
+
+.theme-subcard {
+  background-color: var(--bg-subcard);
+  border: 1px solid var(--border-card);
+}
+
+.theme-butter {
+  background-color: var(--bg-butter);
+  border: 1px solid var(--border-card);
+}
+
+/* Accessible Tab Underline Indicator (WCAG 1.4.1 shape + color) */
+[role="tab"] {
+  position: relative;
+}
+
+[role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 12px 0;
+  border-block-end: 2.5px solid var(--accent-primary);
+  border-radius: 999px;
+}
+
+/* Container-Query Responsive Table */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(440px, 70vh);
+  container-type: inline-size;
+  border-radius: 0.75rem;
+}
+
+.table-wrapper table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--bg-subcard);
+}
+
+.table-wrapper tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--bg-card);
+  text-align: left;
+}
+
+@container (width < 560px) {
+  .table-wrapper table,
+  .table-wrapper thead,
+  .table-wrapper tbody,
+  .table-wrapper tr,
+  .table-wrapper th,
+  .table-wrapper td {
+    display: block;
+  }
+
+  .table-wrapper thead {
+    display: none;
+  }
+
+  .table-wrapper tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid var(--border-card);
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--bg-subcard);
+  }
+
+  .table-wrapper tbody th {
+    position: static;
+    background: transparent;
+    padding-block: 0.25rem;
+    border-bottom: 1px solid var(--border-card);
+  }
+
+  .table-wrapper td {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.3rem;
+  }
+
+  .table-wrapper td::before {
+    content: attr(data-label);
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+  }
+}
+
+/* Custom Editorial Scrollbars (Light & Dark Adaptive) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-input) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--border-input);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent-teal);
+}
+
+/* Dynamic Thinking Shimmer Text */
+@keyframes squadThinkingPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.thinking-shimmer {
+  animation: squadThinkingPulse 1.35s ease-in-out infinite;
+}

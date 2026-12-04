@@ -1,0 +1,105 @@
+{
+  "schema": "webmcp/1.0",
+  "application": "SquadPilot",
+  "description": "Autonomous Solana DAO & Squads Multisig Treasury Copilot with full WebMCP 1.0 (imperative + declarative) and HTTP MCP bridge (/api/mcp).",
+  "apis": {
+    "imperative": [
+      "window.__SQUADPILOT_WEBMCP__.callTool",
+      "document.modelContext.provideContext",
+      "document.modelContext.registerTool",
+      "navigator.modelContext.registerTool"
+    ],
+    "declarative": [
+      "form[toolname='set_treasury_wallet']",
+      "form[toolname='configure_treasury_policies']"
+    ],
+    "mcpHttpEndpoint": "/api/mcp"
+  },
+  "tools": [
+    {
+      "name": "set_treasury_wallet",
+      "description": "Load a Solana DAO multisig or vault address (or preset 'defi-dao' / 'infra-multisig').",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "walletAddress": { "type": "string", "description": "Solana Base58 address or preset ID" }
+        },
+        "required": ["walletAddress"]
+      }
+    },
+    {
+      "name": "configure_treasury_policies",
+      "description": "Update DAO treasury risk thresholds (monthlyBurnUsd, minStablecoinRunwayMonths, maxSingleAssetPct, minExitLiquidityRatio).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "monthlyBurnUsd": { "type": "number" },
+          "minStablecoinRunwayMonths": { "type": "number" },
+          "maxSingleAssetPct": { "type": "number" },
+          "minExitLiquidityRatio": { "type": "number" }
+        }
+      }
+    },
+    {
+      "name": "get_treasury_state",
+      "description": "Inspect the complete active Solana treasury snapshot, holdings breakdown, policy breaches, and rebalance actions.",
+      "inputSchema": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "simulate_policy_check",
+      "description": "Evaluate current treasury holdings against active policies and return pass/breach audit summary.",
+      "inputSchema": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "draft_rebalance_plan",
+      "description": "Generate a structured Squads multisig rebalance proposal memo (JSON + Markdown).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "proposalTitle": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "switch_workspace_view",
+      "description": "Navigate SquadPilot UI to 'overview', 'policies', 'agent_console', or 'webmcp_inspector'.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": { "type": "string", "enum": ["overview", "policies", "agent_console", "webmcp_inspector"] }
+        },
+        "required": ["view"]
+      }
+    },
+    {
+      "name": "clear_execution_log",
+      "description": "Clear the live WebMCP tool invocation audit trail.",
+      "inputSchema": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "run_treasury_audit",
+      "description": "1-shot composite macro tool: loads wallet/preset, updates policies, checks breaches, and drafts a Squads rebalance memo in 1 call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "walletAddress": { "type": "string" },
+          "monthlyBurnUsd": { "type": "number" },
+          "minStablecoinRunwayMonths": { "type": "number" },
+          "maxSingleAssetPct": { "type": "number" },
+          "minExitLiquidityRatio": { "type": "number" },
+          "proposalTitle": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "fetch_jupiter_rebalance_quotes",
+      "description": "Fetch live Jupiter V6 swap quotes (with AMM depth fallback) and build a Squads V4 Multisig Batch Proposal JSON for all SELL_TO_USDC rebalance actions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "proposalTitle": { "type": "string" }
+        }
+      }
+    }
+  ]
+}
